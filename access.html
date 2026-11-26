@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HDN6FXG6RR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HDN6FXG6RR');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>アクセス・送迎バスのご案内｜聖徳自動車学園</title>
@@ -156,3 +165,35 @@
     <h2>お問い合わせ</h2>
     <div class="info-card">
       <p>送迎バスのご予約・お問い合わせ：<br><a href="tel:0120074171">0120-07-4171</a>（9:30〜20:40）</p>
+    </div>
+  </section>
+</main>
+
+<!-- GA4 custom events: phone / official links / banner / photo -->
+<script>
+  document.addEventListener('click', function (e) {
+    if (typeof gtag !== 'function') return;
+    var tel = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (tel) {
+      gtag('event', 'click_phone', { phone_number: tel.getAttribute('href').replace('tel:', ''), page_path: location.pathname });
+      return;
+    }
+    var official = e.target.closest && e.target.closest('a[href*="shotoku-ds.net"]');
+    if (official) {
+      gtag('event', 'click_official', { link_url: official.href, link_text: (official.textContent || '').trim().slice(0, 100), page_path: location.pathname });
+      return;
+    }
+    var slide = e.target.closest && e.target.closest('.banner-slide');
+    if (slide) {
+      var bimg = slide.querySelector('img');
+      gtag('event', 'click_banner', { banner_name: bimg ? (bimg.alt || bimg.src) : '', page_path: location.pathname });
+      return;
+    }
+    var gimg = e.target.closest && e.target.closest('.gallery img');
+    if (gimg) {
+      gtag('event', 'photo_expand', { photo_name: gimg.alt || gimg.src, page_path: location.pathname });
+    }
+  }, true);
+</script>
+</body>
+</html>
